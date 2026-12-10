@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kmeans-bigdata"
+version = "1.0.0"
+description = "K means séquentiel et streaming (projet Big Data, M2 MLSD)"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Thomas BELAID" }]
+dependencies = ["numpy", "scikit-learn"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+docs = ["sphinx"]
+
+[project.scripts]
+kmeans-bigdata = "kmeans_bigdata.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = "--doctest-modules --import-mode=importlib"
