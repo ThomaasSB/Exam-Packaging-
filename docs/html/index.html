@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>kmeans-bigdata &#8212; kmeans-bigdata  documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="kmeans-bigdata">
+<h1>kmeans-bigdata<a class="headerlink" href="#kmeans-bigdata" title="Link to this heading">¶</a></h1>
+<p>K means séquentiel et streaming (projet Big Data, M2 MLSD).</p>
+<p>Installation : <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.</span></code></p>
+<p id="module-kmeans_bigdata.kmeans">K means séquentiel (partie A) et k means streaming (partie B) du projet Big Data.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="kmeans_bigdata.kmeans.KMeansStreaming">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kmeans_bigdata.kmeans.</span></span><span class="sig-name descname"><span class="pre">KMeansStreaming</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kmeans_bigdata.kmeans.KMeansStreaming" title="Link to this definition">¶</a></dt>
+<dd><p>K means streaming qui garde les T derniers batches (en float32) avec un facteur d’oubli r.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="kmeans_bigdata.kmeans.KMeansStreaming.ajouter_batch">
+<span class="sig-name descname"><span class="pre">ajouter_batch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kmeans_bigdata.kmeans.KMeansStreaming.ajouter_batch" title="Link to this definition">¶</a></dt>
+<dd><p>Ajoute un batch et renvoie les centres et les clusters du batch.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kmeans_bigdata.kmeans.centroides">
+<span class="sig-prename descclassname"><span class="pre">kmeans_bigdata.kmeans.</span></span><span class="sig-name descname"><span class="pre">centroides</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kmeans_bigdata.kmeans.centroides" title="Link to this definition">¶</a></dt>
+<dd><p>Moyenne des points de chaque cluster.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kmeans_bigdata.kmeans.etape_streaming">
+<span class="sig-prename descclassname"><span class="pre">kmeans_bigdata.kmeans.</span></span><span class="sig-name descname"><span class="pre">etape_streaming</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">batches</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partitions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kmeans_bigdata.kmeans.etape_streaming" title="Link to this definition">¶</a></dt>
+<dd><p>Ajoute le batch B et refait un k means pondéré, le poids d’un batch vaut r puissance son âge.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kmeans_bigdata.kmeans.flux_derive">
+<span class="sig-prename descclassname"><span class="pre">kmeans_bigdata.kmeans.</span></span><span class="sig-name descname"><span class="pre">flux_derive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">debut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">((5,</span> <span class="pre">5),</span> <span class="pre">(10,</span> <span class="pre">10))</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">((15,</span> <span class="pre">15),</span> <span class="pre">(20,</span> <span class="pre">20))</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_batches</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">taille</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kmeans_bigdata.kmeans.flux_derive" title="Link to this definition">¶</a></dt>
+<dd><p>Flux de batches où les classes se déplacent de debut vers fin.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kmeans_bigdata.kmeans.generer">
+<span class="sig-prename descclassname"><span class="pre">kmeans_bigdata.kmeans.</span></span><span class="sig-name descname"><span class="pre">generer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chemin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_par_classe</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">centres</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">((5,</span> <span class="pre">5),</span> <span class="pre">(10,</span> <span class="pre">10))</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ecart</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kmeans_bigdata.kmeans.generer" title="Link to this definition">¶</a></dt>
+<dd><p>Crée un CSV de points gaussiens autour de chaque centre, mélangés.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kmeans_bigdata.kmeans.kmeans_sequentiel">
+<span class="sig-prename descclassname"><span class="pre">kmeans_bigdata.kmeans.</span></span><span class="sig-name descname"><span class="pre">kmeans_sequentiel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">centres</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">effectifs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kmeans_bigdata.kmeans.kmeans_sequentiel" title="Link to this definition">¶</a></dt>
+<dd><p>K means séquentiel, les k premiers points sont les centres puis chaque point déplace le centre le plus proche.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">centres</span><span class="p">,</span> <span class="n">effectifs</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">points</span> <span class="o">=</span> <span class="p">[((</span><span class="mf">0.0</span><span class="p">,),</span> <span class="mi">0</span><span class="p">),</span> <span class="p">((</span><span class="mf">10.0</span><span class="p">,),</span> <span class="mi">1</span><span class="p">),</span> <span class="p">((</span><span class="mf">2.0</span><span class="p">,),</span> <span class="mi">0</span><span class="p">),</span> <span class="p">((</span><span class="mf">12.0</span><span class="p">,),</span> <span class="mi">1</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">j</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">kmeans_sequentiel</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">centres</span><span class="p">,</span> <span class="n">effectifs</span><span class="p">)]</span>
+<span class="go">[0, 1, 0, 1]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">centres</span><span class="p">,</span> <span class="n">effectifs</span>
+<span class="go">([[1.0], [11.0]], [2, 2])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kmeans_bigdata.kmeans.kmeans_sequentiel_fichier">
+<span class="sig-prename descclassname"><span class="pre">kmeans_bigdata.kmeans.</span></span><span class="sig-name descname"><span class="pre">kmeans_sequentiel_fichier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chemin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sortie</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kmeans_bigdata.kmeans.kmeans_sequentiel_fichier" title="Link to this definition">¶</a></dt>
+<dd><p>Applique le k means séquentiel à un CSV et écrit le cluster de chaque point dans sortie.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kmeans_bigdata.kmeans.lire_points">
+<span class="sig-prename descclassname"><span class="pre">kmeans_bigdata.kmeans.</span></span><span class="sig-name descname"><span class="pre">lire_points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chemin</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kmeans_bigdata.kmeans.lire_points" title="Link to this definition">¶</a></dt>
+<dd><p>Lit le CSV ligne par ligne avec yield, un seul point en mémoire à la fois.</p>
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="#">kmeans-bigdata</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="#">Documentation overview</a><ul>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/index.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
